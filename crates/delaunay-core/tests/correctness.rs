@@ -268,3 +268,26 @@ fn heavy_duplication_is_cheap_and_correct() {
 fn generate_refuses_an_unbounded_count() {
     let _ = generate(1, Distribution::Uniform, MAX_POINTS + 1, 10);
 }
+
+#[test]
+fn empty_and_one_point_are_defined_meshes() {
+    // Fewer than three unique sites cannot make a triangle. The mesh is still
+    // defined: the sites stay, the hull is their convex hull, and the Voronoi
+    // dual is empty. Neither call panics.
+    let empty = triangulate(&[]);
+    assert!(empty.points.is_empty());
+    assert!(empty.hull.is_empty());
+    assert!(empty.triangles.is_empty());
+    let (centers, edges) = voronoi_edges(&empty, 10.0);
+    assert!(centers.is_empty());
+    assert!(edges.is_empty());
+
+    let only = Point::new(3, 4);
+    let one = triangulate(&[only]);
+    assert_eq!(one.points, vec![only]);
+    assert_eq!(one.hull, convex_hull(&[only]));
+    assert!(one.triangles.is_empty());
+    let (centers, edges) = voronoi_edges(&one, 10.0);
+    assert!(centers.is_empty());
+    assert!(edges.is_empty());
+}
