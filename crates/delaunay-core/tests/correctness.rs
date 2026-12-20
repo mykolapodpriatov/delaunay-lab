@@ -125,6 +125,24 @@ fn voronoi_has_edges() {
 }
 
 #[test]
+fn voronoi_of_one_triangle_is_three_rays_from_the_circumcenter() {
+    let pts = [Point::new(0, 0), Point::new(6, 0), Point::new(0, 6)];
+    let mesh = triangulate(&pts);
+    assert_eq!(mesh.triangles.len(), 1);
+    let (centers, edges) = voronoi_edges(&mesh, 10.0);
+    assert_eq!(centers.len(), 1);
+    assert_eq!(edges.len(), 3);
+    let center = centers[0];
+    assert!((center.x - 3.0).abs() < 1e-6);
+    assert!((center.y - 3.0).abs() < 1e-6);
+    for edge in &edges {
+        assert!(edge.infinite);
+        assert!((edge.a[0] - center.x).abs() < 1e-6);
+        assert!((edge.a[1] - center.y).abs() < 1e-6);
+    }
+}
+
+#[test]
 fn duplicates_are_ignored() {
     let pts = [
         Point::new(0, 0),
