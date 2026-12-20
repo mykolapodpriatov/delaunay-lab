@@ -28,3 +28,30 @@ pub fn convex_hull(points: &[Point]) -> Vec<Point> {
     lower.extend(upper);
     lower
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn p(x: i64, y: i64) -> Point {
+        Point::new(x, y)
+    }
+
+    #[test]
+    fn square_returns_four_ccw_corners() {
+        let hull = convex_hull(&[p(1, 1), p(0, 0), p(1, 0), p(0, 1)]);
+        assert_eq!(hull, vec![p(0, 0), p(1, 0), p(1, 1), p(0, 1)]);
+    }
+
+    #[test]
+    fn collinear_returns_the_two_endpoints() {
+        let hull = convex_hull(&[p(2, 0), p(0, 0), p(1, 0)]);
+        assert_eq!(hull, vec![p(0, 0), p(2, 0)]);
+    }
+
+    #[test]
+    fn duplicates_collapse_to_the_same_square() {
+        let hull = convex_hull(&[p(0, 0), p(1, 0), p(1, 1), p(0, 1), p(0, 0), p(1, 0)]);
+        assert_eq!(hull, vec![p(0, 0), p(1, 0), p(1, 1), p(0, 1)]);
+    }
+}
