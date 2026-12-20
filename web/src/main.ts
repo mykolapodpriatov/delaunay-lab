@@ -30,6 +30,7 @@ cv.addEventListener("click", (ev) => {
 document.querySelectorAll<HTMLButtonElement>("[data-gen]").forEach((btn) => {
   btn.addEventListener("click", () => {
     const kind = btn.dataset.gen as "uniform" | "circle" | "clusters";
+    // Replace the site list. Clicks above still append one point.
     points = generate(kind, 28, cv.width, cv.height, Date.now() % 100000);
     render();
   });

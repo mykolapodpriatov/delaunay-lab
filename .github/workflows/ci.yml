@@ -33,4 +33,4 @@ jobs:
           node-version: "20"
       - run: npm ci
       - run: npx tsc --noEmit
-      - run: node --test layer-toggles.test.mjs
+      - run: node --test ./*.test.mjs
