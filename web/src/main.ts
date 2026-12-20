@@ -9,6 +9,9 @@ const showH = document.querySelector<HTMLInputElement>("#show-hull")!;
 
 let points: Pt[] = [];
 
+// Keys must be the ones draw.ts reads. delaunay paints mesh.triangles.
+// voronoi and hull paint the mesh fields of the same name. A key draw.ts
+// does not read leaves that checkbox with nothing to draw.
 function layers() {
   return { delaunay: showD.checked, voronoi: showV.checked, hull: showH.checked };
 }
